@@ -49,3 +49,7 @@ Open these first:
 The poster, the video, and the motif links share one 1200×900 frame (4:3). Crop `x`, `y`, and `scale` nudge the video only, so the shot can be registered to the motifs without moving the links. Leave `scale` at `1` until the footage needs it.
 
 Visitors who prefer reduced motion, and anyone visiting before the mp4 is added, get the poster. The clip is muted, inline, and without controls. It mounts only when the file is present and motion is allowed. The name, navigation, and project links are in the first HTML either way.
+
+## Check the running site
+
+Run `node scripts/verify-routes.mjs` with the site running on port 3000. Pass a different local URL as the first argument to check another port. The check covers the seven pages, project links, case study sections and SVG poster.
