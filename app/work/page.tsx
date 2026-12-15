@@ -13,6 +13,7 @@ export default function WorkPage() {
       <h1 className="page-title">Work</h1>
       <ul className="work-list">
         {projects.map((project) => {
+          const demo = externalUrl(project.demoUrl);
           const repo = externalUrl(project.repoUrl);
           return (
             <li key={project.slug}>
@@ -22,12 +23,20 @@ export default function WorkPage() {
                   {project.status === "in-progress" ? "In progress" : project.kicker}
                 </span>
               </Link>
-              {(project.summary || repo) && (
+              {(project.summary || demo || repo) && (
                 <p className="work-summary">
                   {project.summary}
-                  {repo && (
+                  {demo && (
                     <>
                       {" "}
+                      <a className="text-link" href={demo} aria-label={`Try the ${project.title} demo`}>
+                        Try demo
+                      </a>
+                    </>
+                  )}
+                  {repo && (
+                    <>
+                      {demo ? " · " : " "}
                       <a className="text-link" href={repo} aria-label={`${project.title} on GitHub`}>
                         GitHub
                       </a>

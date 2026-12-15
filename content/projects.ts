@@ -64,9 +64,11 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "run-of-show",
+    demoUrl: "https://rudhmilaa.github.io/run-of-show/",
     repoUrl: "https://github.com/Rudhmilaa/run-of-show",
     title: "Run of Show",
-    status: "in-progress",
+    status: "selected",
+    kicker: "Demo available",
     summary: "When a room closes mid-conference, which sessions actually need to move?",
     sections: [{
       heading: "Three changes across 50 sessions",
@@ -78,9 +80,11 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "forktrace",
+    demoUrl: "https://rudhmilaa.github.io/forktrace/",
     repoUrl: "https://github.com/Rudhmilaa/forktrace",
     title: "Forktrace",
-    status: "in-progress",
+    status: "selected",
+    kicker: "Demo available",
     summary: "A timeline shows what happens when a worker saves a thumbnail and crashes before recording success.",
     sections: [{
       heading: "The file survived the crash",

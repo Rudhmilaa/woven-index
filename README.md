@@ -53,3 +53,7 @@ Visitors who prefer reduced motion, and anyone visiting before the mp4 is added,
 ## Check the running site
 
 Run `node scripts/verify-routes.mjs` with the site running on port 3000. Pass a different local URL as the first argument to check another port. The check covers the seven pages, project links, case study sections and SVG poster.
+
+## Public portfolio
+
+[Visit Woven Index](https://rudhmilaa.github.io/woven-index/). Pushes to main publish a static export through GitHub Actions. Run `PAGES_BUILD=1 npm run build -- --webpack` to reproduce it locally. The export uses the /woven-index/ project path. Check the published routes and both sets of project links with `node scripts/verify-routes.mjs https://rudhmilaa.github.io/woven-index/`.

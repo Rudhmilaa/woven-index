@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/case-study";
 import { getProject, projects } from "@/content/projects";
 
-
-
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
