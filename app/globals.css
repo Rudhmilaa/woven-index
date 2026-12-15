@@ -511,7 +511,7 @@ main {
   border-bottom: 1px solid var(--thread);
 }
 
-.work-list a {
+.work-list li > a {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

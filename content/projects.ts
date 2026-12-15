@@ -64,6 +64,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "run-of-show",
+    repoUrl: "https://github.com/Rudhmilaa/run-of-show",
     title: "Run of Show",
     status: "in-progress",
     summary: "When a room closes mid-conference, which sessions actually need to move?",
@@ -77,6 +78,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "forktrace",
+    repoUrl: "https://github.com/Rudhmilaa/forktrace",
     title: "Forktrace",
     status: "in-progress",
     summary: "A timeline shows what happens when a worker saves a thumbnail and crashes before recording success.",

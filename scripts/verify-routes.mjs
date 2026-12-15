@@ -16,7 +16,14 @@ for (const path of ["/work/forewarned", "/work/run-of-show", "/work/forktrace"])
   for (const html of [home, work]) {
     assert.ok(html.includes('href="' + path + '"'), "Missing project link " + path);
   }
-  assert.match(await page(path), /<h2[ >]/, "Missing case study section " + path);
+  const study = await page(path);
+  assert.match(study, /<h2[ >]/, "Missing case study section " + path);
+  if (path !== "/work/forewarned") {
+    const repo = "https://github.com/Rudhmilaa/" + path.split("/").pop();
+    for (const html of [work, study]) {
+      assert.ok(html.includes('href="' + repo + '"'), "Missing GitHub link " + repo);
+    }
+  }
 }
 await page("/about");
 await page("/resume");
