@@ -1,7 +1,7 @@
 import { ViewTransition } from "react";
 import Image from "next/image";
 import { heroMedia } from "@/content/media";
-import { publicFileExists } from "@/lib/assets";
+import { mediaUrl, publicFileExists } from "@/lib/assets";
 import { HeroVideo } from "@/components/hero-video";
 
 type WeaveFrameProps = {
@@ -27,7 +27,7 @@ export function WeaveFrame({ children, video = false }: WeaveFrameProps) {
       >
         <div className="weave-media">
           <Image
-            src={heroMedia.poster}
+            src={mediaUrl(heroMedia.poster)}
             alt=""
             fill
             priority
@@ -35,7 +35,7 @@ export function WeaveFrame({ children, video = false }: WeaveFrameProps) {
             sizes="(min-width: 1120px) 1120px, 100vw"
           />
           {videoReady ? (
-            <HeroVideo src={heroMedia.video} poster={heroMedia.poster} />
+            <HeroVideo src={mediaUrl(heroMedia.video)} poster={mediaUrl(heroMedia.poster)} />
           ) : null}
         </div>
         {children}

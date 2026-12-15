@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { motifBox, motifPlacements } from "@/content/loom";
 import type { Project } from "@/content/projects";
-import { publicFileExists } from "@/lib/assets";
+import { mediaUrl, publicFileExists } from "@/lib/assets";
 import { externalUrl } from "@/lib/links";
 import { Cascade } from "@/components/cascade";
 import { WeaveFrame } from "@/components/weave-frame";
@@ -58,10 +58,10 @@ export function CaseStudy({ project }: { project: Project }) {
         <div className="study-media">
           {media.map((item) =>
             item.kind === "video" ? (
-              <video key={item.src} src={item.src} controls playsInline />
+              <video key={item.src} src={mediaUrl(item.src)} controls playsInline />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={item.src} src={item.src} alt={item.alt} />
+              <img key={item.src} src={mediaUrl(item.src)} alt={item.alt} />
             ),
           )}
         </div>

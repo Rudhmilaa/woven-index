@@ -19,3 +19,7 @@ export function publicFileExists(publicUrl: string | null | undefined): boolean 
     return false;
   }
 }
+
+export function mediaUrl(url: string) {
+  return process.env.PAGES_BUILD ? `/woven-index${url}` : url;
+}

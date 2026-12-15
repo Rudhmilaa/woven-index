@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { portraitMedia } from "@/content/media";
 import { site } from "@/content/site";
-import { publicFileExists } from "@/lib/assets";
+import { mediaUrl, publicFileExists } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About",
@@ -18,7 +18,7 @@ export default function AboutPage() {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             className="portrait"
-            src={portraitMedia.src}
+            src={mediaUrl(portraitMedia.src)}
             alt={portraitMedia.alt}
           />
         ) : null}

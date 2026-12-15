@@ -3,7 +3,7 @@ import Link from "next/link";
 import { resumeMedia } from "@/content/media";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
-import { publicFileExists } from "@/lib/assets";
+import { mediaUrl, publicFileExists } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Résumé",
@@ -42,7 +42,7 @@ export default function ResumePage() {
         </li>
         {pdf ? (
           <li>
-            <a href={resumeMedia.src} download>
+            <a href={mediaUrl(resumeMedia.src)} download>
               {resumeMedia.label}
             </a>
           </li>
