@@ -57,3 +57,7 @@ Run `node scripts/verify-routes.mjs` with the site running on port 3000. Pass a 
 ## Public portfolio
 
 [Visit Woven Index](https://rudhmilaa.github.io/woven-index/). Pushes to main publish a static export through GitHub Actions. Run `PAGES_BUILD=1 npm run build -- --webpack` to reproduce it locally. The export uses the /woven-index/ project path. Check the published routes and both sets of project links with `node scripts/verify-routes.mjs https://rudhmilaa.github.io/woven-index/`.
+
+### Case study recordings
+
+Run of Show and Forktrace each have a silent desktop clip, a separately recorded phone clip and two full-size screenshots under `public/media/work/`. The clips show real sessions on the public Render services, condensed for viewing. At widths up to 600px the player selects the portrait recording. Playback starts on request. The route check also verifies the media URLs.

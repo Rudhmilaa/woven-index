@@ -6,6 +6,9 @@ export type ProjectMedia = {
   src: string;
   alt: string;
   kind: "image" | "video";
+  poster?: string;
+  mobile?: string;
+  portrait?: string;
 };
 
 export type ProjectSection = {
@@ -76,7 +79,26 @@ export const projects: readonly Project[] = [
         "In the Northline Forum demo, Main Hall closes from 1:30 to 4 p.m. A first-fit scheduler leaves one session without a slot. The constraint solver keeps all 50 on the schedule with two room changes and one time change. Organizers can compare the repair with the published schedule before releasing it.",
       ],
     }],
-    media: [],
+    media: [
+      {
+        kind: "video",
+        src: "/media/work/run-of-show/demo.mp4",
+        poster: "/media/work/run-of-show/schedule.png",
+        mobile: "/media/work/run-of-show/mobile.mp4",
+        portrait: "/media/work/run-of-show/portrait.png",
+        alt: "Watch Main Hall close, inspect a session that moved and publish the revised schedule.",
+      },
+      {
+        kind: "image",
+        src: "/media/work/run-of-show/schedule.png",
+        alt: "The striped block marks the closure. Live Editorial Desk moves to Lecture B.",
+      },
+      {
+        kind: "image",
+        src: "/media/work/run-of-show/detail.png",
+        alt: "Atlas Migration Stories stays in Main Hall and starts at 5 p.m., two and a half hours later.",
+      },
+    ],
   },
   {
     slug: "forktrace",
@@ -92,7 +114,26 @@ export const projects: readonly Project[] = [
         "The first worker leaves a thumbnail on disk and an open lease in SQLite. After the lease expires, a second worker verifies the file and adopts it. The timeline records both attempts. Select the first thumbnail lease to compare retry policies without running the job again.",
       ],
     }],
-    media: [],
+    media: [
+      {
+        kind: "video",
+        src: "/media/work/forktrace/demo.mp4",
+        poster: "/media/work/forktrace/recovery.png",
+        mobile: "/media/work/forktrace/mobile.mp4",
+        portrait: "/media/work/forktrace/portrait.png",
+        alt: "Watch a worker crash, recover the thumbnail and compare retry policies.",
+      },
+      {
+        kind: "image",
+        src: "/media/work/forktrace/crash.png",
+        alt: "The worker has exited. The thumbnail exists, but the step still has an outstanding lease.",
+      },
+      {
+        kind: "image",
+        src: "/media/work/forktrace/recovery.png",
+        alt: "The second worker verifies and adopts the thumbnail. With seed 42, both policies take three attempts.",
+      },
+    ],
   },
 ];
 
