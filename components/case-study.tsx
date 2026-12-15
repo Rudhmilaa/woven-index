@@ -13,7 +13,7 @@ export function CaseStudy({ project }: { project: Project }) {
   const demo = externalUrl(project.demoUrl);
   const repo = externalUrl(project.repoUrl);
   const links = [
-    demo ? { href: demo, label: "Demo" } : null,
+    demo ? { href: demo, label: "Run live demo" } : null,
     repo ? { href: repo, label: "GitHub" } : null,
   ].filter((item): item is { href: string; label: string } => item !== null);
 
@@ -45,6 +45,20 @@ export function CaseStudy({ project }: { project: Project }) {
         <h1 className="page-title">{project.title}</h1>
         {project.summary ? <p className="lede">{project.summary}</p> : null}
       </header>
+      {links.length > 0 ? (
+        <ul className="link-row">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {demo && (
+        <p className="demo-note">The server may take a moment to wake up. Demo data is temporary.</p>
+      )}
       {project.sections.map((section) => (
         <section key={section.heading} className="prose">
           <h2>{section.heading}</h2>
@@ -65,17 +79,6 @@ export function CaseStudy({ project }: { project: Project }) {
             ),
           )}
         </div>
-      ) : null}
-      {links.length > 0 ? (
-        <ul className="link-row">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} rel="noopener noreferrer">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
       ) : null}
     </article>
   );

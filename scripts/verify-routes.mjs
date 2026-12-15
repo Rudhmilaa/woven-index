@@ -21,7 +21,7 @@ for (const path of ["/work/forewarned", "/work/run-of-show", "/work/forktrace"])
   const study = await page(path);
   assert.match(study, /<h2[ >]/, "Missing case study section " + path);
   if (path !== "/work/forewarned") {
-    const demo = "https://rudhmilaa.github.io/" + path.split("/").pop() + "/";
+    const demo = "https://rudhmilaa-" + path.split("/").pop() + ".onrender.com/";
     const repo = "https://github.com/Rudhmilaa/" + path.split("/").pop();
     for (const html of [work, study]) {
       assert.ok(html.includes('href="' + demo + '"'), "Missing demo " + demo);

@@ -499,6 +499,12 @@ main {
   margin-top: 2rem;
 }
 
+.demo-note {
+  margin: 0.65rem 0 1.5rem;
+  color: var(--indigo-soft);
+  font-size: 0.95rem;
+}
+
 .work-list {
   margin-top: 2rem;
 }

@@ -29,8 +29,8 @@ export default function WorkPage() {
                   {demo && (
                     <>
                       {" "}
-                      <a className="text-link" href={demo} aria-label={`Try the ${project.title} demo`}>
-                        Try demo
+                      <a className="text-link" href={demo} aria-label={`Try the ${project.title} live demo`}>
+                        Try live demo
                       </a>
                     </>
                   )}
